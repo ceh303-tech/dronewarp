@@ -1,0 +1,38 @@
+# dronewarp — Simulation Configuration
+# Use this to run the filter without any real hardware.
+
+navigation:
+  initial_state:
+    position_ned: [0.0, 0.0, -50.0]   # [N, E, D] metres
+    velocity_ned: [10.0, 0.0, 0.0]    # [vN, vE, vD] m/s
+  initial_uncertainty:
+    position_m: 20.0
+    velocity_ms: 4.0
+    attitude_rad: 0.1
+    accel_bias_ms2: 0.1
+    gyro_bias_rads: 0.01
+
+imu:
+  type: mpu6000
+  sample_rate_hz: 100
+  accel_noise_density: 0.0005     # m/s/√Hz
+  gyro_noise_density: 0.03        # °/hr
+  simulate: true
+
+gps:
+  type: ubx
+  model: M9N
+  sample_rate_hz: 5
+  position_accuracy_m: 2.5        # 1σ horizontal
+  velocity_accuracy_ms: 0.1
+  simulate: true
+
+output:
+  csv_file: navigation_log.csv
+  mavlink:
+    enabled: false
+  verbose: true
+
+simulation:
+  duration_sec: 60
+  random_seed: 42

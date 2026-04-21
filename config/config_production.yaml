@@ -1,0 +1,48 @@
+# dronewarp — Production Configuration
+# Tuned for deployed operation. Reduces verbosity, enables MAVLink serial output.
+
+navigation:
+  initial_state:
+    position_ned: [0.0, 0.0, 0.0]
+    velocity_ned: [0.0, 0.0, 0.0]
+  initial_uncertainty:
+    position_m: 30.0              # Wider cold-start uncertainty for field deployment
+    velocity_ms: 5.0
+    attitude_rad: 0.2
+    accel_bias_ms2: 0.2
+    gyro_bias_rads: 0.02
+
+imu:
+  type: mpu6000
+  interface: spi
+  sample_rate_hz: 100
+  accel_scale_mg: 16000
+  gyro_scale_dps: 2000
+  accel_noise_density: 0.0005
+  gyro_noise_density: 0.03
+  calibration:
+    accel_bias_ms2: [0.0, 0.0, 0.0]
+    gyro_bias_rads: [0.0, 0.0, 0.0]
+  simulate: false
+
+gps:
+  type: ubx
+  manufacturer: ublox
+  model: M9N
+  interface: uart
+  baudrate: 38400
+  sample_rate_hz: 5
+  position_accuracy_m: 2.5
+  velocity_accuracy_ms: 0.1
+  simulate: false
+
+output:
+  csv_file: navigation_log.csv
+  csv_full_covariance: false
+  mavlink:
+    enabled: true
+    transport: serial
+    serial_port: /dev/ttyUSB0
+    serial_baudrate: 115200
+    message_rate_hz: 10
+  verbose: false                  # Suppress console output in production
